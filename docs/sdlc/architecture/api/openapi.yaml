@@ -2,6 +2,26 @@
 openapi: 3.1.0
 info:
   title: notes react flask
-  version: architecture-v0
+  version: architecture-v1
   description: Designed API from the approved architecture (not extracted from code).
-paths: {}
+paths:
+  /:
+    get:
+      summary: Serves the built React SPA entry point and static assets.
+      description: Serves the built React SPA entry point and static assets.
+      operationId: get
+      parameters: []
+      responses:
+        '200':
+          description: HTML/JS/CSS static assets
+  /api/health:
+    get:
+      summary: Liveness/readiness check for the thin app server used by the deployment;
+        returns a simple status.
+      description: Liveness/readiness check for the thin app server used by the deployment;
+        returns a simple status.
+      operationId: get_api_health
+      parameters: []
+      responses:
+        '200':
+          description: '{ "status": "ok" }'
