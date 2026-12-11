@@ -34,4 +34,14 @@ describe("Notes screen", () => {
     expect(screen.queryByText(/sign in/i)).not.toBeInTheDocument();
     expect(screen.queryByText(/log in/i)).not.toBeInTheDocument();
   });
+
+  it("[AC-006] never shows a payment, billing, or upgrade prompt", () => {
+    renderNotes();
+    expect(
+      screen.queryByText(/pay|payment|billing|upgrade|subscri|checkout|free trial|paid plan/i),
+    ).not.toBeInTheDocument();
+    expect(
+      screen.queryByRole("button", { name: /pay|upgrade|subscribe|checkout/i }),
+    ).not.toBeInTheDocument();
+  });
 });
