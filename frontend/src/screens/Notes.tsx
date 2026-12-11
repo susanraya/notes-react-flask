@@ -1,5 +1,5 @@
 // @ts-nocheck -- generated from the approved design under its JS runtime contract; not hand-written TypeScript.
-/* eslint-disable @typescript-eslint/no-unused-vars */
+
 import React from "react";
 
 import * as UI from "@/lib/ui";
@@ -8,10 +8,10 @@ import { brand } from "@/lib/brand";
 import { useNavigate } from "@/lib/navigate";
 import { DataForm } from "@/blocks";
 
-// eslint-disable-next-line @typescript-eslint/no-unused-vars
 const { Button, Input, Textarea, Label, Empty } = UI;
-// eslint-disable-next-line @typescript-eslint/no-unused-vars
-const { Plus, Search, Check, X, ChevronRight, Clock, Trash, Edit, AlertCircle, CheckCircle } = Icons;
+
+const { Plus, Search, Check, X, ChevronRight, Clock, Trash, Edit, AlertCircle, CheckCircle } =
+  Icons;
 
 const MIN = 60000;
 const HOUR = 3600000;
@@ -90,7 +90,7 @@ const Highlight = ({ text, term }) => {
     out.push(
       <mark key={"m" + n++} className="kite-mark">
         {text.slice(idx, idx + q.length)}
-      </mark>
+      </mark>,
     );
     i = idx + q.length;
   }
@@ -143,7 +143,10 @@ export default function Screen() {
   const addNote = (values) => {
     const body = String((values && values.body) || "").trim();
     if (!body) return;
-    setNotes((prev) => [{ id: "n-" + Math.round(Math.random() * 9000 + 950), body, updatedAt: Date.now() }, ...prev]);
+    setNotes((prev) => [
+      { id: "n-" + Math.round(Math.random() * 9000 + 950), body, updatedAt: Date.now() },
+      ...prev,
+    ]);
     setQuery("");
     touchStorage();
     later(() => setComposerKey((k) => k + 1), 900);
@@ -160,7 +163,9 @@ export default function Screen() {
       setDraftError("A note needs some text. Add a line, or delete the note instead.");
       return;
     }
-    setNotes((prev) => prev.map((n) => (n.id === id ? { ...n, body: draft.trim(), updatedAt: Date.now() } : n)));
+    setNotes((prev) =>
+      prev.map((n) => (n.id === id ? { ...n, body: draft.trim(), updatedAt: Date.now() } : n)),
+    );
     setEditingId(null);
     setDraftError("");
     touchStorage();
@@ -193,7 +198,8 @@ export default function Screen() {
     borderColor: fg,
     boxShadow: "3px 3px 0 0 " + fg,
   };
-  const pill = "inline-flex items-center justify-center gap-[8px] rounded-full text-[14px] font-medium kite-lift";
+  const pill =
+    "inline-flex items-center justify-center gap-[8px] rounded-full text-[14px] font-medium kite-lift";
 
   return (
     <div
@@ -221,7 +227,10 @@ export default function Screen() {
           <div className="lg:col-span-5">
             <p
               className="inline-flex items-center gap-[8px] rounded-full border px-[12px] py-[8px] text-[14px]"
-              style={{ borderColor: fg, backgroundColor: "color-mix(in srgb, " + accent + " 18%, transparent)" }}
+              style={{
+                borderColor: fg,
+                backgroundColor: "color-mix(in srgb, " + accent + " 18%, transparent)",
+              }}
               aria-live="polite"
             >
               <ChipIcon size={16} aria-hidden="true" />
@@ -233,17 +242,28 @@ export default function Screen() {
             >
               Notes.
             </h1>
-            <p className="text-[18px] leading-[1.5] mt-[12px] max-w-[46ch]" style={{ color: muted }}>
-              Plain text, kept in this browser on this device. No account, no sync, nothing sent to a server.
+            <p
+              className="text-[18px] leading-[1.5] mt-[12px] max-w-[46ch]"
+              style={{ color: muted }}
+            >
+              Plain text, kept in this browser on this device. No account, no sync, nothing sent to
+              a server.
             </p>
           </div>
 
           <section
             aria-labelledby="composer-heading"
-            className={"lg:col-span-7 rounded-[24px] border p-[16px] md:p-[24px] " + (pulse ? "kite-pulse" : "")}
+            className={
+              "lg:col-span-7 rounded-[24px] border p-[16px] md:p-[24px] " +
+              (pulse ? "kite-pulse" : "")
+            }
             style={{ ...card, boxShadow: "4px 5px 0 0 " + fg }}
           >
-            <h2 id="composer-heading" className="text-[20px]" style={{ fontFamily: brand.fontHeading }}>
+            <h2
+              id="composer-heading"
+              className="text-[20px]"
+              style={{ fontFamily: brand.fontHeading }}
+            >
               Write a note
             </h2>
             <p className="text-[14px] mt-[8px] mb-[16px]" style={{ color: muted }}>
@@ -270,13 +290,25 @@ export default function Screen() {
         <section aria-labelledby="list-heading" className="mt-[24px]">
           <div className="flex flex-wrap items-end justify-between gap-[16px]">
             <div>
-              <h2 id="list-heading" className="text-[24px]" style={{ fontFamily: brand.fontHeading }}>
+              <h2
+                id="list-heading"
+                className="text-[24px]"
+                style={{ fontFamily: brand.fontHeading }}
+              >
                 All notes
               </h2>
               <p className="text-[14px] mt-[8px]" style={{ color: muted, ...num }}>
                 {term
-                  ? "Showing " + filtered.length + " of " + notes.length + " notes for “" + term + "”"
-                  : notes.length + (notes.length === 1 ? " note" : " notes") + ", newest activity first"}
+                  ? "Showing " +
+                    filtered.length +
+                    " of " +
+                    notes.length +
+                    " notes for “" +
+                    term +
+                    "”"
+                  : notes.length +
+                    (notes.length === 1 ? " note" : " notes") +
+                    ", newest activity first"}
               </p>
             </div>
 
@@ -298,7 +330,10 @@ export default function Screen() {
                   onChange={(e) => setQuery(e.target.value)}
                   placeholder="tyre, sourdough, Thursday"
                   className="w-full h-[44px] rounded-full pl-[36px] pr-[16px] text-[16px] border"
-                  style={{ borderColor: fg, backgroundColor: "color-mix(in srgb, " + brand.backgroundColor + " 25%, white)" }}
+                  style={{
+                    borderColor: fg,
+                    backgroundColor: "color-mix(in srgb, " + brand.backgroundColor + " 25%, white)",
+                  }}
                 />
               </div>
             </div>
@@ -311,12 +346,25 @@ export default function Screen() {
               <p className="sr-only" role="status">
                 Opening your notes from this browser's storage.
               </p>
-              <ul className="columns-1 md:columns-2 xl:columns-3" style={{ columnGap: "16px" }} aria-hidden="true">
+              <ul
+                className="columns-1 md:columns-2 xl:columns-3"
+                style={{ columnGap: "16px" }}
+                aria-hidden="true"
+              >
                 {[96, 132, 72].map((h, i) => (
                   <li key={i} className="break-inside-avoid mb-[16px]">
-                    <div className="kite-skel rounded-[16px] border p-[16px]" style={{ ...card, height: h }}>
-                      <div className="h-[16px] rounded-[3px]" style={{ backgroundColor: hairline }} />
-                      <div className="h-[16px] mt-[12px] w-2/3 rounded-[3px]" style={{ backgroundColor: hairline }} />
+                    <div
+                      className="kite-skel rounded-[16px] border p-[16px]"
+                      style={{ ...card, height: h }}
+                    >
+                      <div
+                        className="h-[16px] rounded-[3px]"
+                        style={{ backgroundColor: hairline }}
+                      />
+                      <div
+                        className="h-[16px] mt-[12px] w-2/3 rounded-[3px]"
+                        style={{ backgroundColor: hairline }}
+                      />
                     </div>
                   </li>
                 ))}
@@ -329,7 +377,12 @@ export default function Screen() {
               action={
                 <Button
                   className={pill + " h-[44px] px-[16px] border"}
-                  style={{ backgroundColor: accent, color: fg, borderColor: fg, boxShadow: "3px 3px 0 0 " + fg }}
+                  style={{
+                    backgroundColor: accent,
+                    color: fg,
+                    borderColor: fg,
+                    boxShadow: "3px 3px 0 0 " + fg,
+                  }}
                   onClick={() => {
                     setPulse(true);
                     later(() => setPulse(false), 1800);
@@ -346,7 +399,12 @@ export default function Screen() {
               action={
                 <Button
                   className={pill + " h-[44px] px-[16px] border"}
-                  style={{ backgroundColor: accent, color: fg, borderColor: fg, boxShadow: "3px 3px 0 0 " + fg }}
+                  style={{
+                    backgroundColor: accent,
+                    color: fg,
+                    borderColor: fg,
+                    boxShadow: "3px 3px 0 0 " + fg,
+                  }}
                   onClick={() => setQuery("")}
                 >
                   <X size={16} aria-hidden="true" /> Clear search
@@ -378,7 +436,11 @@ export default function Screen() {
                               if (e.key === "Escape") setEditingId(null);
                             }}
                             className="w-full rounded-[16px] border p-[12px] text-[16px] leading-[1.5]"
-                            style={{ borderColor: fg, backgroundColor: "color-mix(in srgb, " + brand.backgroundColor + " 20%, white)" }}
+                            style={{
+                              borderColor: fg,
+                              backgroundColor:
+                                "color-mix(in srgb, " + brand.backgroundColor + " 20%, white)",
+                            }}
                           />
                           {draftError ? (
                             <p
@@ -397,7 +459,12 @@ export default function Screen() {
                           <div className="flex flex-wrap gap-[8px] mt-[16px]">
                             <Button
                               className={pill + " h-[44px] px-[16px] border"}
-                              style={{ backgroundColor: accent, color: fg, borderColor: fg, boxShadow: "3px 3px 0 0 " + fg }}
+                              style={{
+                                backgroundColor: accent,
+                                color: fg,
+                                borderColor: fg,
+                                boxShadow: "3px 3px 0 0 " + fg,
+                              }}
                               onClick={() => saveEdit(note.id)}
                             >
                               <Check size={16} aria-hidden="true" /> Save changes
@@ -421,7 +488,10 @@ export default function Screen() {
                       )}
 
                       {!isEditing && (
-                        <div className="mt-[16px] pt-[12px] border-t" style={{ borderColor: hairline }}>
+                        <div
+                          className="mt-[16px] pt-[12px] border-t"
+                          style={{ borderColor: hairline }}
+                        >
                           {isConfirming ? (
                             <div>
                               <p className="text-[14px]" role="alert">
@@ -430,7 +500,11 @@ export default function Screen() {
                               <div className="flex flex-wrap gap-[8px] mt-[12px]">
                                 <Button
                                   className={pill + " h-[44px] px-[16px] border"}
-                                  style={{ backgroundColor: fg, color: brand.backgroundColor, borderColor: fg }}
+                                  style={{
+                                    backgroundColor: fg,
+                                    color: brand.backgroundColor,
+                                    borderColor: fg,
+                                  }}
                                   onClick={() => removeNote(note.id)}
                                 >
                                   <Trash size={16} aria-hidden="true" /> Delete note
@@ -446,7 +520,10 @@ export default function Screen() {
                             </div>
                           ) : (
                             <div className="flex flex-wrap items-center justify-between gap-[8px]">
-                              <span className="inline-flex items-center gap-[8px] text-[14px]" style={{ color: muted, ...num }}>
+                              <span
+                                className="inline-flex items-center gap-[8px] text-[14px]"
+                                style={{ color: muted, ...num }}
+                              >
                                 <Clock size={14} aria-hidden="true" /> Edited {rel(note.updatedAt)}
                               </span>
                               <span className="flex items-center gap-[8px]">
@@ -482,11 +559,14 @@ export default function Screen() {
 
         <footer
           className="mt-[24px] rounded-[24px] border p-[16px] md:p-[24px] grid gap-[16px] md:grid-cols-[1fr_auto] md:items-center"
-          style={{ borderColor: fg, backgroundColor: "color-mix(in srgb, " + accent + " 16%, transparent)" }}
+          style={{
+            borderColor: fg,
+            backgroundColor: "color-mix(in srgb, " + accent + " 16%, transparent)",
+          }}
         >
           <p className="text-[16px] leading-[1.5] max-w-[70ch]">
-            Everything here lives in this browser's storage, on this device. Notes survive a reload or a restart, they
-            do not travel to another device, and clearing site data wipes them.
+            Everything here lives in this browser's storage, on this device. Notes survive a reload
+            or a restart, they do not travel to another device, and clearing site data wipes them.
           </p>
           <Button
             className={pill + " h-[44px] px-[16px] border"}
@@ -502,7 +582,12 @@ export default function Screen() {
         <div
           role="status"
           className="fixed left-1/2 -translate-x-1/2 bottom-[24px] kite-in inline-flex items-center gap-[8px] rounded-full border px-[16px] py-[12px] text-[14px]"
-          style={{ backgroundColor: fg, color: brand.backgroundColor, borderColor: fg, boxShadow: "3px 3px 0 0 " + accent }}
+          style={{
+            backgroundColor: fg,
+            color: brand.backgroundColor,
+            borderColor: fg,
+            boxShadow: "3px 3px 0 0 " + accent,
+          }}
         >
           <CheckCircle size={16} aria-hidden="true" />
           {toast}

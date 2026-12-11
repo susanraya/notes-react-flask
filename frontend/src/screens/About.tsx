@@ -7,10 +7,21 @@ import { Icons } from "@/lib/icons";
 import { brand } from "@/lib/brand";
 import { useNavigate } from "@/lib/navigate";
 
-// eslint-disable-next-line @typescript-eslint/no-unused-vars
 const { Button, Empty } = UI;
-// eslint-disable-next-line @typescript-eslint/no-unused-vars
-const { Plus, Search, Check, ChevronDown, Users, FileText, Clock, ArrowLeft, ArrowRight, AlertCircle, CheckCircle } = Icons;
+
+const {
+  Plus,
+  Search,
+  Check,
+  ChevronDown,
+  Users,
+  FileText,
+  Clock,
+  ArrowLeft,
+  ArrowRight,
+  AlertCircle,
+  CheckCircle,
+} = Icons;
 
 const PRODUCT = "notes react flask";
 const INK = "rgb(20, 18, 23)";
@@ -34,22 +45,19 @@ const FACTS = [
     id: "device",
     icon: "file",
     title: "Kept in this browser",
-    body:
-      "Every note is written straight into the browser's own database. It stays on this computer, in this browser profile, under your own user account.",
+    body: "Every note is written straight into the browser's own database. It stays on this computer, in this browser profile, under your own user account.",
   },
   {
     id: "nosync",
     icon: "users",
     title: "No account, no sync",
-    body:
-      "There is nothing to sign in to, so there is nothing to sync. Open the app on your phone and you get a fresh, empty list, not these notes.",
+    body: "There is nothing to sign in to, so there is nothing to sync. Open the app on your phone and you get a fresh, empty list, not these notes.",
   },
   {
     id: "free",
     icon: "check",
     title: "Free, with nothing to buy",
-    body:
-      "Writing, editing, searching and deleting are all free. No plan, no trial counter, no card details, no upgrade screen anywhere in the app.",
+    body: "Writing, editing, searching and deleting are all free. No plan, no trial counter, no card details, no upgrade screen anywhere in the app.",
   },
 ];
 
@@ -65,26 +73,22 @@ const FAQ = [
   {
     id: "phone",
     q: "Can I read these notes on my phone?",
-    a:
-      "Not these ones. Notes stay in the browser that wrote them, so the list on this computer will not appear on a phone, a second browser or another profile. Cross-device sync and cloud backup are not part of the app.",
+    a: "Not these ones. Notes stay in the browser that wrote them, so the list on this computer will not appear on a phone, a second browser or another profile. Cross-device sync and cloud backup are not part of the app.",
   },
   {
     id: "clear",
     q: "What happens if I clear my browsing data?",
-    a:
-      "The notes go with it. Clearing site data, cookies or 'everything' removes the notes database, and there is no server copy to restore from. Paste anything you cannot lose into a file you keep yourself.",
+    a: "The notes go with it. Clearing site data, cookies or 'everything' removes the notes database, and there is no server copy to restore from. Paste anything you cannot lose into a file you keep yourself.",
   },
   {
     id: "server",
     q: "Does any note text reach a server?",
-    a:
-      "No. The server hands your browser the page and answers a health check, nothing more. Note text is saved locally and is never put in a request.",
+    a: "No. The server hands your browser the page and answers a health check, nothing more. Note text is saved locally and is never put in a request.",
   },
   {
     id: "private",
     q: "What about a private window?",
-    a:
-      "Notes written in a private or incognito window are thrown away when you close that window. Use an ordinary window if you want them tomorrow.",
+    a: "Notes written in a private or incognito window are thrown away when you close that window. Use an ordinary window if you want them tomorrow.",
   },
 ];
 
@@ -184,8 +188,8 @@ export default function Screen() {
             Your notes stay in this browser.
           </h1>
           <p className="mt-[16px] max-w-[62ch] text-[18px] leading-[1.5]" style={{ color: MUTED }}>
-            {PRODUCT} saves what you type into this device's own storage. There is no account, no copy
-            on a server and no bill. Here is exactly what that buys you, and what it costs you.
+            {PRODUCT} saves what you type into this device's own storage. There is no account, no
+            copy on a server and no bill. Here is exactly what that buys you, and what it costs you.
           </p>
           <div className="mt-[16px] flex flex-wrap gap-[8px]">
             {["No account", "No sync", "No cost"].map((c) => (
@@ -277,12 +281,17 @@ export default function Screen() {
             ) : state === "error" ? (
               <div className="mt-[16px] kite-quick">
                 <p className="text-[16px] leading-[1.5]">
-                  The browser would not report its storage figures. The notes themselves are untouched:
-                  this panel is the only thing that came back blank.
+                  The browser would not report its storage figures. The notes themselves are
+                  untouched: this panel is the only thing that came back blank.
                 </p>
                 <Button
                   className="kite-press kite-focus mt-[16px] rounded-full border px-[20px] py-[12px] text-[16px]"
-                  style={{ backgroundColor: brand.primaryColor, color: INK, borderColor: INK, boxShadow: SHADOW }}
+                  style={{
+                    backgroundColor: brand.primaryColor,
+                    color: INK,
+                    borderColor: INK,
+                    boxShadow: SHADOW,
+                  }}
                   onClick={() => setState("loading")}
                 >
                   Read storage again
@@ -291,16 +300,21 @@ export default function Screen() {
             ) : state === "blocked" ? (
               <div className="mt-[16px] kite-quick">
                 <p className="text-[16px] leading-[1.5]">
-                  This browser is blocking site data for {PRODUCT}, so nothing can be saved. Anything you
-                  type now disappears when the tab closes.
+                  This browser is blocking site data for {PRODUCT}, so nothing can be saved.
+                  Anything you type now disappears when the tab closes.
                 </p>
                 <p className="mt-[12px] text-[14px] leading-[1.5]" style={{ color: MUTED }}>
-                  Only you can change this, in your own browser settings: allow site data for this address,
-                  or leave private browsing. Then read the storage again.
+                  Only you can change this, in your own browser settings: allow site data for this
+                  address, or leave private browsing. Then read the storage again.
                 </p>
                 <Button
                   className="kite-press kite-focus mt-[16px] rounded-full border px-[20px] py-[12px] text-[16px]"
-                  style={{ backgroundColor: brand.primaryColor, color: INK, borderColor: INK, boxShadow: SHADOW }}
+                  style={{
+                    backgroundColor: brand.primaryColor,
+                    color: INK,
+                    borderColor: INK,
+                    boxShadow: SHADOW,
+                  }}
                   onClick={() => setState("loading")}
                 >
                   Read storage again
@@ -328,15 +342,18 @@ export default function Screen() {
                         className="min-w-[12px] flex-1 translate-y-[-4px] border-b border-dotted"
                         style={{ borderColor: "rgba(20, 18, 23, 0.3)" }}
                       />
-                      <dd className="shrink-0 text-right" style={{ fontVariantNumeric: "tabular-nums" }}>
+                      <dd
+                        className="shrink-0 text-right"
+                        style={{ fontVariantNumeric: "tabular-nums" }}
+                      >
                         {row.value}
                       </dd>
                     </div>
                   ))}
                 </dl>
                 <p className="mt-[16px] text-[14px]" style={{ color: MUTED }}>
-                  Read {state === "stale" ? "at 09:42" : checkedAt} from this browser. Nothing here was
-                  fetched from a server.
+                  Read {state === "stale" ? "at 09:42" : checkedAt} from this browser. Nothing here
+                  was fetched from a server.
                 </p>
               </div>
             )}
@@ -374,7 +391,11 @@ export default function Screen() {
       <section className="mt-[24px]">
         <Panel
           className="p-[16px] lg:p-[24px]"
-          style={{ backgroundColor: "rgba(255, 106, 19, 0.14)", borderRadius: "24px", boxShadow: SHADOW_LG }}
+          style={{
+            backgroundColor: "rgba(255, 106, 19, 0.14)",
+            borderRadius: "24px",
+            boxShadow: SHADOW_LG,
+          }}
         >
           <div className="flex items-start gap-[12px]">
             <AlertCircle size={24} className="mt-[3px] shrink-0" aria-hidden="true" />
@@ -383,9 +404,9 @@ export default function Screen() {
                 Clearing browser data erases your notes
               </h2>
               <p className="mt-[8px] max-w-[70ch] text-[18px] leading-[1.5]">
-                Site data, cookies and history tools all reach the same database. When it goes, the notes
-                go with it, and there is no copy anywhere else to put back. The same is true if you use a
-                different browser, a different profile or a new computer.
+                Site data, cookies and history tools all reach the same database. When it goes, the
+                notes go with it, and there is no copy anywhere else to put back. The same is true
+                if you use a different browser, a different profile or a new computer.
               </p>
             </div>
           </div>
@@ -436,7 +457,10 @@ export default function Screen() {
                         aria-labelledby={"faq-btn-" + item.id}
                         className="kite-quick pb-[16px]"
                       >
-                        <p className="max-w-[70ch] text-[16px] leading-[1.5]" style={{ color: MUTED }}>
+                        <p
+                          className="max-w-[70ch] text-[16px] leading-[1.5]"
+                          style={{ color: MUTED }}
+                        >
                           {item.a}
                         </p>
                       </div>
@@ -464,7 +488,12 @@ export default function Screen() {
           </div>
           <Button
             className="kite-press kite-focus rounded-full border px-[24px] py-[12px] text-[16px]"
-            style={{ backgroundColor: brand.accentColor, color: INK, borderColor: INK, boxShadow: SHADOW }}
+            style={{
+              backgroundColor: brand.accentColor,
+              color: INK,
+              borderColor: INK,
+              boxShadow: SHADOW,
+            }}
             onClick={() => navigate("notes")}
           >
             Back to my notes <ArrowRight size={16} aria-hidden="true" />
@@ -477,7 +506,11 @@ export default function Screen() {
         <p className="mt-[16px] text-[14px]" style={{ color: MUTED }} id="state-preview-label">
           Preview the storage panel
         </p>
-        <div className="mt-[8px] flex flex-wrap gap-[8px]" role="group" aria-labelledby="state-preview-label">
+        <div
+          className="mt-[8px] flex flex-wrap gap-[8px]"
+          role="group"
+          aria-labelledby="state-preview-label"
+        >
           {STATES.map((s) => {
             const on = state === s.key;
             return (
